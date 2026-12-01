@@ -1,162 +1,293 @@
 # Как быстрее добраться до МИЭТа?
 
-[Tiếng Việt](#vi) · [English](#en) · [Русский](#ru)
-
-## VI
-
-Chương trình Python so sánh ba cách đi từ ký túc xá ở **ул. Юности, 11**
-đến trường **МИЭТ, площадь Шокина, 1**, Зеленоград.
-
-| Phương án | Đi bộ và qua đường |
-| --- | ---: |
-| Xe 19 đi thẳng từ Студенческая | 4 phút |
-| Đổi xe ở Электрон | 6 phút |
-| Đi bộ tới Дом быта rồi đón xe | 12 phút |
-
-Chương trình hiện cả ba phương án, xếp theo giờ vào trường và đánh dấu tất
-cả phương án đồng hạng nhanh nhất. Kết quả có số tuyến, giờ lên xuống xe,
-tổng thời gian, thời gian chờ và thời gian đi bộ. Liên kết Yandex Maps
-cho phép xem từng trạm, với hai ghim riêng cho điểm xuống và điểm lên ở Электрон.
-
-**Chuẩn bị và chạy.** Dự án được kiểm tra trên Windows với Python 3.13
-và dùng Tkinter. Làm theo [các lệnh PowerShell](#powershell) để chuẩn bị GTFS,
-tạo CSV và chạy `gui.py`. Giao diện bằng tiếng Nga. Bấm **«Старт»** để tính
-theo giờ Moscow tại thời điểm bấm. Để nhập tay, chọn
-**«Ввести время вручную»**, rồi nhập thứ từ `1` (thứ Hai) đến `7` (Chủ nhật)
-và giờ rời ký túc xá. Bạn cũng có thể chạy `main.py` để nhập tay trong terminal.
-
-**Quy tắc lịch.** Thứ Bảy và Chủ nhật có cờ riêng. Ô **«Праздничный день»**
-dùng mẫu Chủ nhật cho ngày khởi hành đã chọn. Chương trình dùng mẫu tuần
-từ bản GTFS đã lưu. Giờ đến là dự kiến theo lịch, chưa tính kẹt xe, hủy chuyến
-hoặc chậm chuyến thực tế.
-
-**Mốc kiểm tra.** Thứ Hai lúc `08:00`, giờ vào trường dự kiến là `08:18`
-qua Дом быта, `08:19` bằng xe 19 và `08:26` qua Электрон.
-
-## EN
-
-This Python app compares three ways to get from the dormitory at
-**11 Yunosti Street** to **MIET, 1 Shokina Square**, in Zelenograd.
-
-| Option | Walking and street crossing |
-| --- | ---: |
-| Direct bus 19 from Studencheskaya | 4 min |
-| Transfer at Elektron | 6 min |
-| Walk to Dom Byta and take a bus | 12 min |
-
-The app displays all three options, ranks them by arrival time at the
-university, and marks every option tied for fastest. Results include route
-numbers, boarding and alighting times, total journey time, walking time,
-and waiting time. Yandex Maps links show the stops, including separate
-pins for alighting and boarding at Elektron.
-
-**Setup and launch.** The app was tested on Windows with Python 3.13
-and uses Tkinter. Follow the [PowerShell commands](#powershell) to prepare
-the GTFS files, build the CSV files, and run `gui.py`. The interface is
-in Russian. Click **«Старт»** to calculate a trip using the current Moscow
-time. For manual entry, select **«Ввести время вручную»** and enter a
-weekday from `1` (Monday) to `7` (Sunday) and your departure time.
-Run `main.py` for manual entry in the terminal.
-
-**Schedule rules.** Saturday and Sunday are handled separately.
-**«Праздничный день»** applies the Sunday schedule to the selected departure
-day. The archived GTFS data is used as a recurring weekly schedule.
-Arrival estimates do not account for live traffic, cancellations, or delays.
-
-**Reference check.** For Monday at `08:00`, the expected arrival times are
-`08:18` via Dom Byta, `08:19` by bus 19, and `08:26` via Elektron.
+[Русский](#ru) | [Tiếng Việt](#vi) | [English](#en)
 
 ## RU
 
-Программа на Python сравнивает три варианта поездки от общежития на
-**ул. Юности, 11** до **МИЭТа на площади Шокина, 1** в Зеленограде.
+Приложение на Python помогает выбрать самый быстрый способ добраться
+до МИЭТа из общежития на ул. Юности, 11 в Зеленограде. Варианты
+сортируются по времени прихода в университет на площади Шокина, 1.
 
-| Вариант | Пешком с учётом перехода |
-| --- | ---: |
-| Прямой автобус 19 от остановки «Студенческая» | 4 мин |
-| Пересадка на остановке «Электрон» | 6 мин |
-| Пешком до «Дома быта», затем на автобусе | 12 мин |
+### Три способа добраться до МИЭТа
 
-Программа показывает все три варианта в порядке времени прихода в МИЭТ.
-При равном времени прихода она отмечает все самые быстрые варианты.
-В результатах указаны номера маршрутов, время посадки и высадки,
-общая продолжительность поездки, время пешком и ожидание. На Яндекс
-Картах для высадки и посадки на «Электроне» используются отдельные метки.
+1. **На автобусе 19 без пересадки.** От общежития пройдите 3 минуты до
+   остановки «Студенческая». Сядьте на автобус 19, выйдите на остановке
+   «МИЭТ» и пройдите ещё 1 минуту до университета.
+   **Всего пешком: 4 минуты.**
+2. **С пересадкой на «Электроне».** Пройдите 3 минуты до
+   «Студенческой» и доедьте до «Электрона». После выхода перейдите
+   дорогу за 2 минуты и сядьте на второй автобус на противоположной
+   остановке. Выйдите на остановке «МИЭТ» и пройдите ещё 1 минуту
+   до университета. **Всего пешком с учётом перехода: 6 минут.**
+3. **На автобусе от «Дома быта».** Пройдите 11 минут от общежития
+   по Яблоневой аллее до остановки «Дом быта». Доедьте до остановки
+   «МИЭТ» и пройдите ещё 1 минуту до университета.
+   **Всего пешком: 12 минут.**
 
-**Подготовка и запуск.** Программа проверена на Windows с Python 3.13
-и использует Tkinter. Выполните [команды PowerShell](#powershell), чтобы
-подготовить GTFS, создать файлы CSV и запустить `gui.py`. Нажмите
-**«Старт»** для расчёта по текущему московскому времени. Для ручного
-ввода выберите **«Ввести время вручную»**, укажите день недели от `1`
-(понедельник) до `7` (воскресенье) и время выхода. Для ручного ввода
-в терминале запустите `main.py`.
+Самый быстрый вариант зависит от расписания автобусов. При сравнении
+времени прихода в университет приложение учитывает ожидание и время
+в автобусе.
 
-**Правила расписания.** Суббота и воскресенье учитываются отдельно.
-Флажок **«Праздничный день»** применяет расписание воскресенья к выбранному
-дню выхода. Расписание из сохранённого GTFS используется как повторяющийся
-недельный шаблон. Расчёт не учитывает пробки, отмены и задержки в реальном времени.
+Для каждого варианта показаны время посадки, высадки и прихода в МИЭТ,
+общая продолжительность поездки и ожидание. Если несколько вариантов
+дают одинаковое самое раннее время прихода, приложение отмечает их все.
+Рядом с результатами открывается интерактивная карта с остановками
+и схематичными линиями. Для высадки и посадки на «Электроне» есть две
+отдельные метки.
 
-**Контрольный пример.** В понедельник при выходе в `08:00` ожидаемое время
-прихода в МИЭТ составляет `08:18` через «Дом быта», `08:19` на автобусе 19
-и `08:26` через «Электрон».
+### Подготовка и запуск
 
-## PowerShell
+1. Установите Python 3 и Microsoft Edge WebView2 Runtime. Проект проверен
+   на Windows с Python 3.13.
+2. Скачайте ZIP из [Mobility Database, набор Москвы mdb-3226](https://mobilitydatabase.org/feeds/gtfs/mdb-3226).
+   Для проверки использован выпуск `mdb-3226-202606301640`.
+3. Откройте PowerShell в корне проекта, где находится `main.py`, и создайте
+   две папки:
 
-Nguồn dữ liệu · Data source · Источник данных  
-[Mobility Database — Moscow Transport, mdb-3226](https://mobilitydatabase.org/feeds/gtfs/mdb-3226)  
-Bản đã dùng · Snapshot used · Использованный выпуск — `mdb-3226-202606301640`
+   ```powershell
+   New-Item -ItemType Directory -Path .\raw, .\data -Force
+   ```
 
-**1. Tạo thư mục · Create directories · Создайте папки**
+4. Распакуйте ZIP. Скопируйте `routes.txt`, `stops.txt`, `trips.txt`,
+   `stop_times.txt` и `calendar.txt` из одного выпуска GTFS в папку `raw`.
+   Выполните команды по порядку:
 
-Chạy từ thư mục gốc dự án · Run from the project root · Выполните в корне проекта.
+   ```powershell
+   py .\scripts\01_filter_routes.py
+   py .\scripts\02_filter_stops.py
+   py .\scripts\03_build_schedule.py
+   ```
 
-```powershell
-New-Item -ItemType Directory -Path .\raw, .\data -Force
-```
+   Для указанного выпуска ожидаются 12 маршрутов, 8 остановок и 2 135 строк
+   расписания, из них 209 для прямого автобуса 19.
 
-**2. Chép GTFS · Copy the GTFS files · Скопируйте файлы GTFS**
+5. Создайте окружение Python и установите pywebview:
 
-- **VI:** Giải nén một bản GTFS và chép năm tệp bên dưới vào `raw`.
-- **EN:** Extract one GTFS snapshot and copy the five files below into `raw`.
-- **RU:** Распакуйте один выпуск GTFS и скопируйте пять файлов ниже в `raw`.
+   ```powershell
+   py -m venv .venv
+   .\.venv\Scripts\python.exe -m pip install pywebview
+   ```
 
-```text
-raw/
-├── routes.txt
-├── stops.txt
-├── trips.txt
-├── stop_times.txt
-└── calendar.txt
-```
+6. Запустите приложение:
 
-**3. Tạo CSV · Build the CSV files · Создайте файлы CSV**
+   ```powershell
+   .\.venv\Scripts\python.exe .\gui_web.py
+   ```
 
-```powershell
-py .\scripts\01_filter_routes.py
-py .\scripts\02_filter_stops.py
-py .\scripts\03_build_schedule.py
-```
+### Как пользоваться
 
-| Kiểm tra · Check · Проверка | Số dòng · Rows · Строк |
-| --- | ---: |
-| `routes.csv` | 12 |
-| `stops.csv` | 8 |
-| `schedule.csv` | 2135 |
-| `schedule.csv` — `direct` | 209 |
+- Нажмите **«Старт»**, чтобы рассчитать поездку на текущее московское время.
+- Выберите **«Ввести время вручную»**, чтобы указать день от `1`
+  (понедельник) до `7` (воскресенье) и время выхода.
+- Выберите **«Праздничный день»**, чтобы применить расписание воскресенья
+  к выбранному дню выхода.
 
-Các số trên áp dụng cho bản GTFS đã dùng.  
-These counts apply to the snapshot listed above.  
-Количество строк указано для использованного выпуска GTFS.
+Виджету Конструктора Яндекс Карт требуется интернет. Ключ Static API
+не нужен. Расчёт поездки использует локальные CSV и работает без интернета.
+Время прихода рассчитано по повторяющемуся недельному расписанию GTFS.
+Суббота и воскресенье учитываются отдельно. Расчёт не учитывает пробки,
+отмены и задержки в реальном времени.
 
-**4. Chạy ứng dụng · Run the app · Запустите программу**
+### Проверка
 
-```powershell
-py .\gui.py
-```
-
-**5. Chạy terminal hoặc kiểm thử · Use the terminal or run tests · Запустите терминальную версию или тесты**
+Выберите **понедельник, `08:00`** и снимите флажок праздничного дня.
+Ожидаемое время прихода в МИЭТ: **08:18** через «Дом быта», **08:19**
+на автобусе 19 и **08:26** через «Электрон».
 
 ```powershell
 py .\main.py
 py .\test_routes.py
 ```
+
+Первая команда запускает ручной ввод в терминале. Вторая запускает пять
+групп проверок. При успехе в терминале появятся пять строк `ОК:`.
+
+## VI
+
+Ứng dụng Python giúp bạn chọn cách đến trường МИЭТ sớm nhất từ ký túc xá
+ở ул. Юности, 11, Зеленоград. Chương trình xếp hạng theo giờ vào trường
+tại площадь Шокина, 1.
+
+### Ba cách đến МИЭТ
+
+1. **Bắt xe 19 đi thẳng.** Từ ký túc xá, đi bộ 3 phút đến Студенческая.
+   Lên xe 19, xuống tại trạm МИЭТ rồi đi bộ 1 phút vào trường.
+   **Tổng thời gian đi bộ: 4 phút.**
+2. **Đổi xe ở Электрон.** Đi bộ 3 phút đến Студенческая và bắt xe đến
+   Электрон. Sau khi xuống, dành 2 phút qua đường để đón xe ở trạm đối
+   diện. Xuống tại trạm МИЭТ rồi đi bộ 1 phút vào trường.
+   **Tổng thời gian đi bộ và qua đường: 6 phút.**
+3. **Đi bộ đến Дом быта rồi bắt xe.** Từ ký túc xá, đi bộ 11 phút dọc
+   Яблоневая аллея tới Дом быта. Bắt xe đến trạm МИЭТ rồi đi bộ 1 phút
+   vào trường. **Tổng thời gian đi bộ: 12 phút.**
+
+Phương án nhanh nhất phụ thuộc vào giờ xe. Ứng dụng tính cả thời gian
+chờ và thời gian ngồi xe để so sánh giờ bạn vào trường.
+
+Mỗi phương án có giờ lên xe, xuống xe, vào trường, tổng thời gian và thời
+gian chờ. Khi hai phương án đến cùng giờ và sớm nhất, ứng dụng đánh dấu
+cả hai. Bản đồ tương tác bên cạnh kết quả có ghim trạm và các đường minh
+họa. Hai phía của Электрон có hai ghim riêng.
+
+### Chuẩn bị và chạy
+
+1. Cài Python 3 và Microsoft Edge WebView2 Runtime. Dự án được kiểm tra
+   trên Windows với Python 3.13.
+2. Tải ZIP từ [Mobility Database, bộ Moscow mdb-3226](https://mobilitydatabase.org/feeds/gtfs/mdb-3226).
+   Bản dùng để đối chiếu trong dự án là `mdb-3226-202606301640`.
+3. Mở PowerShell ở thư mục gốc của dự án, nơi có `main.py`, và tạo hai
+   thư mục:
+
+   ```powershell
+   New-Item -ItemType Directory -Path .\raw, .\data -Force
+   ```
+
+4. Giải nén ZIP. Chép `routes.txt`, `stops.txt`, `trips.txt`,
+   `stop_times.txt` và `calendar.txt` từ cùng một bản GTFS vào `raw`.
+   Chạy lần lượt:
+
+   ```powershell
+   py .\scripts\01_filter_routes.py
+   py .\scripts\02_filter_stops.py
+   py .\scripts\03_build_schedule.py
+   ```
+
+   Với bản GTFS trên, kết quả là 12 tuyến, 8 điểm dừng và 2.135 dòng lịch,
+   trong đó có 209 dòng cho xe 19 đi thẳng.
+
+5. Tạo môi trường Python và cài pywebview:
+
+   ```powershell
+   py -m venv .venv
+   .\.venv\Scripts\python.exe -m pip install pywebview
+   ```
+
+6. Mở ứng dụng:
+
+   ```powershell
+   .\.venv\Scripts\python.exe .\gui_web.py
+   ```
+
+### Sử dụng
+
+- Bấm **«Старт»** để tính theo giờ Moscow tại thời điểm bấm.
+- Chọn **«Ввести время вручную»** để nhập thứ từ `1` (thứ Hai) đến `7`
+  (Chủ nhật) và giờ rời ký túc xá.
+- Chọn **«Праздничный день»** để dùng mẫu Chủ nhật cho ngày khởi hành đã chọn.
+
+Bản đồ Yandex cần Internet và dùng widget từ Map Constructor, không cần
+khóa Static API. Phần tính giờ đọc CSV trên máy và chạy được khi mất mạng.
+Giờ đến là dự kiến theo lịch GTFS lặp hằng tuần. Lịch thứ Bảy và Chủ nhật
+được giữ riêng. Kết quả chưa tính tắc đường, chuyến hủy hoặc chuyến chậm
+trong thực tế.
+
+### Kiểm tra
+
+Nhập **thứ Hai, `08:00`**, bỏ chọn ngày lễ. Giờ vào trường dự kiến là
+**08:18** qua Дом быта, **08:19** bằng xe 19 và **08:26** qua Электрон.
+
+```powershell
+py .\main.py
+py .\test_routes.py
+```
+
+Lệnh đầu mở chế độ nhập tay trong terminal. Lệnh sau chạy năm nhóm
+kiểm thử. Nếu tất cả đạt, terminal in năm dòng `ОК:`.
+
+## EN
+
+This Python app helps you find the earliest way to reach MIET from the
+dormitory at 11 Yunosti Street in Zelenograd. It ranks the options by
+arrival time at the university at 1 Shokina Square.
+
+### Three ways to reach MIET
+
+1. **Take bus 19 directly.** Walk 3 minutes from the dormitory to
+   Studencheskaya. Take bus 19 to the MIET stop, then walk 1 minute to
+   the university. **Total walking time: 4 minutes.**
+2. **Change buses at Elektron.** Walk 3 minutes to Studencheskaya and
+   take a bus to Elektron. Allow 2 minutes to cross the road to the
+   opposite stop and catch a second bus. Get off at the MIET stop and
+   walk 1 minute to the university. **Total walking and crossing time:
+   6 minutes.**
+3. **Walk to Dom Byta and catch a bus.** Walk 11 minutes along
+   Yablonevaya Alley from the dormitory to Dom Byta. Take a bus to the
+   MIET stop, then walk 1 minute to the university.
+   **Total walking time: 12 minutes.**
+
+The fastest option depends on the bus schedule. The app includes
+waiting and riding time when comparing university arrival times.
+
+Each option shows boarding, alighting and university arrival times,
+along with total journey time and waiting time. The app marks every
+option tied for fastest. The interactive map beside the results shows
+stop markers and illustrative lines, with separate markers for the two
+sides of Elektron.
+
+### Setup and launch
+
+1. Install Python 3 and Microsoft Edge WebView2 Runtime. The project was
+   tested on Windows with Python 3.13.
+2. Download the ZIP from [Mobility Database, Moscow feed mdb-3226](https://mobilitydatabase.org/feeds/gtfs/mdb-3226).
+   The reference snapshot is `mdb-3226-202606301640`.
+3. Open PowerShell in the project root, where `main.py` is located, and
+   create these folders:
+
+   ```powershell
+   New-Item -ItemType Directory -Path .\raw, .\data -Force
+   ```
+
+4. Extract the ZIP. Copy `routes.txt`, `stops.txt`, `trips.txt`,
+   `stop_times.txt` and `calendar.txt` from the same GTFS snapshot into
+   `raw`. Run these commands in order:
+
+   ```powershell
+   py .\scripts\01_filter_routes.py
+   py .\scripts\02_filter_stops.py
+   py .\scripts\03_build_schedule.py
+   ```
+
+   The reference snapshot produces 12 routes, 8 stops and 2,135 schedule
+   rows, including 209 for direct bus 19.
+
+5. Create a Python environment and install pywebview:
+
+   ```powershell
+   py -m venv .venv
+   .\.venv\Scripts\python.exe -m pip install pywebview
+   ```
+
+6. Launch the app:
+
+   ```powershell
+   .\.venv\Scripts\python.exe .\gui_web.py
+   ```
+
+### Use the app
+
+- Click **«Старт»** to calculate a trip using the current Moscow time.
+- Select **«Ввести время вручную»** to enter a day from `1` (Monday) to `7`
+  (Sunday) and your departure time.
+- Select **«Праздничный день»** to use the Sunday schedule for the selected
+  departure day.
+
+The Yandex Map Constructor widget requires Internet access and uses no
+Static API key. Trip calculations use local CSV files and work offline.
+Arrival times are estimates based on a recurring weekly GTFS schedule.
+Saturday and Sunday have separate schedules. The app does not account
+for live traffic, cancellations or delays.
+
+### Verify the results
+
+Select **Monday, `08:00`**, with holiday mode off. The expected
+university arrival times are **08:18** via Dom Byta, **08:19** by bus 19
+and **08:26** via Elektron.
+
+```powershell
+py .\main.py
+py .\test_routes.py
+```
+
+The first command opens manual entry in the terminal. The second runs
+five test groups. A successful test run prints five `ОК:` lines.
+

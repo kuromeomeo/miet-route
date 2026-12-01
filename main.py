@@ -204,7 +204,7 @@ def main():
     print_results(start_day, start_at)
 
 
-def print_results(start_day, start_at, holiday=False):
+def print_results(start_day, start_at, holiday=False, show_map_links=True):
     with schedule_file.open(encoding="utf-8-sig", newline="") as source:
         schedule = list(csv.DictReader(source))
 
@@ -236,9 +236,10 @@ def print_results(start_day, start_at, holiday=False):
     for option in options:
         show_option(option, fastest_at, least_walk, start_at)
 
-    print("\nОстановки на Яндекс Картах")
-    for label, url in map_links():
-        print(f"{label}: {url}")
+    if show_map_links:
+        print("\nОстановки на Яндекс Картах")
+        for label, url in map_links():
+            print(f"{label}: {url}")
 
 if __name__ == "__main__":
     main()
