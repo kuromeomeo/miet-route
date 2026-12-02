@@ -102,6 +102,18 @@ py .\test_routes.py
 Первая команда запускает ручной ввод в терминале. Вторая запускает пять
 групп проверок. При успехе в терминале появятся пять строк `ОК:`.
 
+### Планы развития
+
+- Добавить статическую карту в приложение, чтобы расположение остановок и три варианта маршрута были доступны без Интернета.
+
+- Показывать прибытие автобусов в реальном времени при наличии подходящего источника данных. Сейчас GTFS содержит только плановое расписание.
+
+- Искать удобный пешеходный путь до остановок «Студенческая» и «Дом быта», если привычный путь перекрыт или неудобен из-за погоды.
+
+- Предупреждать о слишком короткой пересадке на «Электроне» и предлагать вариант с большим запасом времени.
+
+- Добавить выбор приоритета: приехать раньше, меньше идти пешком или меньше ждать автобус.
+
 ## VI
 
 Ứng dụng Python giúp bạn chọn cách đến trường МИЭТ sớm nhất từ ký túc xá
@@ -193,6 +205,18 @@ py .\test_routes.py
 
 Lệnh đầu mở chế độ nhập tay trong terminal. Lệnh sau chạy năm nhóm
 kiểm thử. Nếu tất cả đạt, terminal in năm dòng `ОК:`.
+
+### Hướng phát triển
+
+- Thêm bản đồ tĩnh lưu trong ứng dụng để vẫn xem được vị trí các trạm và ba phương án khi không có Internet.
+
+- Hiển thị xe sắp đến theo thời gian thực nếu có nguồn dữ liệu phù hợp. Giờ trong lịch GTFS hiện nay chỉ là giờ dự kiến.
+
+- Tìm lối đi bộ phù hợp nhất tới Студенческая hoặc Дом быта, đặc biệt khi một tuyến đường bị chắn hoặc khó đi vì thời tiết.
+
+- Cảnh báo khi chuyến nối tại Электрон quá sát giờ, đồng thời đề xuất chuyến khác có thời gian chuyển trạm thoải mái hơn.
+
+- Cho phép chọn ưu tiên cá nhân, chẳng hạn đến sớm nhất, đi bộ ít nhất hoặc chờ xe ít nhất.
 
 ## EN
 
@@ -291,3 +315,14 @@ py .\test_routes.py
 The first command opens manual entry in the terminal. The second runs
 five test groups. A successful test run prints five `ОК:` lines.
 
+### Future improvements
+
+- Add a static map stored with the application so users can view the stops and all three options without an Internet connection.
+
+- Show real-time bus arrivals if a suitable data source becomes available. The current GTFS timetable provides scheduled times only.
+
+- Find a suitable walking route to Студенческая or Дом быта when a path is blocked or difficult to use in bad weather.
+
+- Warn when a connection at Электрон leaves very little time to cross the road and suggest a more comfortable alternative.
+
+- Let users choose a preference such as earliest arrival, least walking or shortest wait.
